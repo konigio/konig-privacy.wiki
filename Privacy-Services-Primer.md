@@ -134,11 +134,46 @@ Content-Length: 241
   "trustLevel" : 0.95
 }
 ```
+## Update a Data Source Record
 
+The following exchange shows how to update the record for a data source.
+In this example we change the trust level of the data source.
 
+**Request**: *Update a Data Source*
+```javascript
+PUT /datasource/PA4MV1LdSeeVeRM
+CONTENT-TYPE: application/json
 
+{
+  "id" : "http://example.com/system/mdm",
+  "name" : [{
+    "@value" : "Master Data Management",
+    "@language" : "en"
+  },{
+    "@value" : "Gestion des données de référence",
+    "@language" : "fr"
+  }],
+  "trustLevel" : 0.80
+}
+```
+**Response**
+```javascript
+HTTP/1.1 200 Ok
+```
+Notice that the `uid` field is not required when updating a data source record.  
+If the `uid` is supplied, however, it MUST match the value given as a path parameter.
 
+## Delete a Data Source Record
 
+The following exchange shows how to delete the record for a data source.
 
-  
+**Request**: Delete a Data Source
+```javascript
+DELETE /datasource/PA4MV1LdSeeVeRM
+```
+**Response**
+```
+HTTP/1.1 200 Ok
+```
+ 
 
