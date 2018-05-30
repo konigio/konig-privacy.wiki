@@ -90,8 +90,8 @@ CONTENT-TYPE: application/json
 **Response**
 ```javascript
 HTTP/1.1 201 Created
-CONTENT-TYPE: application/json
-CONTENT_LENGTH: 76
+Content-Type: application/json
+Content-Lenth: 76
 Location: /datasource/PA4MV1LdSeeVeRM
 
 {
@@ -99,6 +99,42 @@ Location: /datasource/PA4MV1LdSeeVeRM
   "uid" : "PA4MV1LdSeeVeRM"
 }
 ```
+
+The response body contains a JSON document with two fields:
+- The fully-qualified URI that identifies the data source as supplied in the `id` field of the request.
+- A system-generated unique identifier, provided by the `uid` field.
+
+The response header gives the `Location` of the data source record within the De-identification service.
+You can use that address to GET the record of the data source as discussed in the next section.
+
+## Get information about a Data Source
+
+The following exchange shows how to get information about a Data Source.
+
+**Request**: *Get a Data Source Record*
+```javascript
+GET /datasource/PA4MV1LdSeeVeRM
+```
+**Response**
+```javascript
+HTTP/1.1 200 Ok
+Content-Type: application/json
+Content-Length: 241
+
+{
+  "id" : "http://example.com/system/mdm",
+  "uid" : "PA4MV1LdSeeVeRM",
+  "name" : [{
+    "@value" : "Master Data Management",
+    "@language" : "en"
+  },{
+    "@value" : "Gestion des données de référence",
+    "@language" : "fr"
+  }],
+  "trustLevel" : 0.95
+}
+```
+
 
 
 
