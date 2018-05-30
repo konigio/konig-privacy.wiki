@@ -44,8 +44,64 @@ key concepts and capabilities.
 **Anonymization**. The process of destroying all sensitive personally identifiable information.  In this process
 
 **De-Identification Service**.  A service that supports pseudonymization and anonymization.  It
-  generates a pseudonym for each person and stores sensitive PII on behalf of applications.  Since applications
-  don't store sensitive PII themselves, they don't need to  
+  generates a pseudonym for each person and stores sensitive PII on behalf of applications.  
+
+**Datasource**.  A system component that collects sensitive PII.  Each PII field in the de-identification service
+   is stored along with metadata about the datasource from which it was collected.
+
+# Using the De-Identification Service
+
+The De-Identification Service supports the following use cases
+
+1. Register a new Datasource
+2. Get information about a Datasource
+3. Update the record for a Datasource
+4. Delete a Datasource
+
+TODO: Add other use cases
+
+We discuss these use cases below.
+
+## Register a new Datasource
+Before you can store sensitive PII in the De-identification service, one must 
+first post information about the Datasource that collected the PII.  This is 
+typically a one-time operation.  You register the Datasource once and then reference it
+many times when storing sensitive PII.
+
+The following exchange shows the process.
+
+**Request:** *Post the record for a new Datasource*
+```javascript
+POST /datasource
+CONTENT-TYPE: application/json
+
+{
+  "id" : "http://example.com/system/mdm",
+  "name" : [{
+    "@value" : "Master Data Management",
+    "@language" : "en"
+  },{
+    "@value" : "Gestion des données de référence",
+    "@language" : "fr"
+  }],
+  "trustLevel" : 0.95
+}
+```
+**Response**
+```javascript
+HTTP/1.1 201 Created
+CONTENT-TYPE: application/json
+CONTENT_LENGTH: 76
+Location: /datasource/PA4MV1LdSeeVeRM
+
+{
+  "id" : "http://example.com/system/mdm",
+  "uid" : "PA4MV1LdSeeVeRM"
+}
+```
+
+
+
 
 
   
