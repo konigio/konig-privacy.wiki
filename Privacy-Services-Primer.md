@@ -41,13 +41,18 @@ key concepts and capabilities.
    generated and guaranteed not to clash with any other pseudonym.
 
 <a name="anonymization"></a>
-**Anonymization**. The process of destroying all sensitive personally identifiable information.  In this process
+**Anonymization**. The process of destroying all sensitive PII.  Applications
+  that do not store sensitive PII do not need to perform any actions during the anonymization process.
+  This is one reason that applications are encouraged to use the De-Identification Service as an external
+  store of sensitive PII.
 
 **De-Identification Service**.  A service that supports pseudonymization and anonymization.  It
   generates a pseudonym for each person and stores sensitive PII on behalf of applications.  
 
-**Datasource**.  A system component that collects sensitive PII.  Each PII field in the de-identification service
-   is stored along with metadata about the datasource from which it was collected.
+**Data Source**.  A system component that collects sensitive PII.  Each PII field in the de-identification service
+   is stored along with metadata about the datasource from which it was collected.  Each data source is assigned
+   a trust level.  When two data sources supply different values for a given field, the value from the data 
+   source with the higher trust level is accepted.
 
 # Using the De-Identification Service
 
