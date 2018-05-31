@@ -17,7 +17,7 @@ key concepts and capabilities.
   the set of possible matches to a handful of individuals.
 
 <a name="spii"></a>
-**Sensitive Personally Identifiable Information** (also known as sensitive PII).  The collection of well-known 
+**Sensitive Personally Identifiable Information** (also known as *sensitive PII*).  The collection of well-known 
    [direct](#direct-identifier) and [indirect](indirect-identifier) identifiers.  These are identifiers 
    that have been classified as sensitive by some authority such as the chief security officer at a 
    corporation.  They are included in the data model of Person entities stored in the De-Identification Service.
@@ -172,7 +172,7 @@ If the `uid` is supplied, however, it MUST match the value given as a path param
 
 The following exchange shows how to delete the record for a data source.
 
-**Request**: Delete a Data Source
+**Request**: *Delete a Data Source*
 ```javascript
 DELETE /datasource/PA4MV1LdSeeVeRM
 ```
