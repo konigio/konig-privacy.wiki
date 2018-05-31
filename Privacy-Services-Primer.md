@@ -32,7 +32,7 @@ key concepts and capabilities.
    artificial identifier which is called a `pseudonym`.  The sensitive PII is 
    stored internally within the De-Identification Service, but that information does not propagate to 
    applications.  Applications receive only the pseudonym.  The De-Identification Service maintains an
-   association between the pseudonym and the sensitive personally identifiable information.  Applications that
+   association between the pseudonym and the sensitive PII.  Applications that
    need to discover personal information (such as the person's given name or family name) based on a 
    pseudonym would call the De-identification service to get that information.
 
