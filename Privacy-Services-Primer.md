@@ -28,8 +28,8 @@ key concepts and capabilities.
    [pseudonymization](#pseudonymization) and [anonymization](#anonymization).
 
 <a name="pseudonymization"></a>
-**Pseudonymization**.  The process of replacing sensitive personally identifiable information with an 
-   artificial identifier which is called a `pseudonym`.  The sensitive personally identifiable information is 
+**Pseudonymization**.  The process of replacing sensitive PII with an 
+   artificial identifier which is called a `pseudonym`.  The sensitive PII is 
    stored internally within the De-Identification Service, but that information does not propagate to 
    applications.  Applications receive only the pseudonym.  The De-Identification Service maintains an
    association between the pseudonym and the sensitive personally identifiable information.  Applications that
