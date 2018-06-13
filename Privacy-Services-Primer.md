@@ -58,16 +58,18 @@ key concepts and capabilities.
 
 The De-Identification Service supports the following use cases
 
-1. Register a new Datasource
-2. Get information about a Datasource
-3. Update the record for a Datasource
-4. Delete a Datasource
+1. Manage Datasources
+  1. Register a new Datasource
+  2. Get information about a Datasource
+  3. Update the record for a Datasource
+  4. Delete a Datasource
+2. Manage Data Models
 
 TODO: Add other use cases
 
 We discuss these use cases below.
-
-## Register a new Datasource
+## Manage Datasources
+### Register a new Datasource
 Before you can store sensitive PII in the De-identification service, one must 
 first post information about the Datasource that collected the PII.  This is 
 typically a one-time operation.  You register the Datasource once and then reference it
@@ -119,7 +121,7 @@ The response body contains a JSON document with two fields:
 The response header gives the `Location` of the data source record within the De-identification service.
 You can use that address to GET the record of the data source as discussed in the next section.
 
-## Get information about a Data Source
+### Get information about a Data Source
 
 The following exchange shows how to get information about a Data Source.
 
@@ -153,7 +155,7 @@ Content-Length: 241
   "trustLevel" : 0.95
 }
 ```
-## Update a Data Source Record
+### Update a Data Source Record
 
 The following exchange shows how to update the record for a data source.
 In this example we change the trust level of the data source.
@@ -189,7 +191,7 @@ HTTP/1.1 200 Ok
 Notice that the `uid` field is not required when updating a data source record.  
 If the `uid` is supplied, however, it MUST match the value given as a path parameter.
 
-## Delete a Data Source Record
+### Delete a Data Source Record
 
 The following exchange shows how to delete the record for a data source.
 
@@ -201,5 +203,41 @@ DELETE /datasource/PA4MV1LdSeeVeRM
 ```
 HTTP/1.1 200 Ok
 ```
- 
+## Manage Data Models
+
+The De-Identification Service uses JSON Schema to describe its data model.
+Administrators can `GET` the current JSON Schema description of the model, or `PUT`
+a new revision.
+
+### Get the current Data Model
+
+The following exchange shows how to get the current JSON Schema description of
+the data model.
+**Request**: *Get the current JSON Schema*
+```javascript
+GET /schema
+```
+**Response**
+```javascript
+HTTP/1.1 200 Ok
+Content-Type: application/json
+Content-Length: 171
+
+{
+  "title" : "Person",
+  "type" : "object",
+  "properties" : {
+    "givenName" : {
+      "type" : "string"
+    },
+    "familyName" : {
+      "type" : "string"
+    }
+  }
+}
+```
+
+
+
+
 
