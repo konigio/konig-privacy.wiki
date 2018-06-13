@@ -89,6 +89,13 @@ CONTENT-TYPE: application/json
     "@value" : "Gestion des données de référence",
     "@language" : "fr"
   }],
+  "description" : [{
+    "@value" : "The Master Data Management system for Acme Corporation",
+    "@language" : "en"
+  },{
+    "@value" : "Le système de gestion des données de base pour Acme Corporation",
+    "@language" : "en"
+   }],
   "trustLevel" : 0.95
 }
 ```
