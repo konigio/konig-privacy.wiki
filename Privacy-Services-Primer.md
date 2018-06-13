@@ -206,8 +206,10 @@ HTTP/1.1 200 Ok
 ## Manage Data Models
 
 The De-Identification Service uses JSON Schema to describe its data model.
-Administrators can `GET` the current JSON Schema description of the model, or `PUT`
-a new revision.
+Administrators can `GET` the current JSON Schema description of the model, 
+`GET` a specific version of the model, or `PUT` a new revision.
+
+The De-Identification service assigns a version number to each JSON Schema revision.
 
 ### Get the current Data Model
 
@@ -216,6 +218,40 @@ the data model.
 **Request**: *Get the current JSON Schema*
 ```javascript
 GET /schema
+```
+**Response**
+```javascript
+HTTP/1.1 200 Ok
+Content-Type: application/json
+Content-Length: 171
+
+{
+  "title" : "Person",
+  "type" : "object",
+  "properties" : {
+    "givenName" : {
+      "type" : "string"
+    },
+    "familyName" : {
+      "type" : "string"
+    }
+  }
+}
+```
+
+### Get a specific version of the Data Model
+
+The URI for a specific version of the JSON Schema has the following form:
+
+```
+   {baseURI}/schema/{version}
+```
+
+Thus, the following exchange shows how to get version 2 of the JSON Schema.
+
+**Request**: *Get a specific version of the JSON Schema*
+```javascript
+GET /schema/v2
 ```
 **Response**
 ```javascript
