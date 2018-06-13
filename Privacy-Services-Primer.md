@@ -265,7 +265,7 @@ HTTP/1.1 301 Moved Permanently
 Location: /schema/v2
 ```
 
-### Post a new revision of the JSON Schema
+### Post a new revision of the Data Model
 
 Administrators can post a new revision of the JSON Schema.
 
