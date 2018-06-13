@@ -59,14 +59,14 @@ key concepts and capabilities.
 The De-Identification Service supports the following use cases
 
 1. Manage Datasources
-    1. Register a new Datasource
-    2. Get information about a Datasource
-    3. Update the record for a Datasource
-    4. Delete a Datasource
+   1. Register a new Datasource
+   2. Get information about a Datasource
+   3. Update the record for a Datasource
+   4. Delete a Datasource
 2. Manage Data Models
-    1. Get a specific version of the Data Model
-    2. Get the latest Data Model
-    3. Post a new revision of the JSON Schema
+   1. Get a specific version of the Data Model
+   2. Get the latest Data Model
+   3. Post a new revision of the JSON Schema
 
 TODO: Add other use cases
 
