@@ -206,53 +206,27 @@ HTTP/1.1 200 Ok
 ## Manage Data Models
 
 The De-Identification Service uses JSON Schema to describe its data model.
-Administrators can `GET` the current JSON Schema description of the model, 
-`GET` a specific version of the model, or `PUT` a new revision.
+The service maintains multiple versions of the JSON Schema, and clients may 
+choose the version they wish to use.
 
-The De-Identification service assigns a version number to each JSON Schema revision.
-
-### Get the current Data Model
-
-The following exchange shows how to get the current JSON Schema description of
-the data model.
-**Request**: *Get the current JSON Schema*
-```javascript
-GET /schema
-```
-**Response**
-```javascript
-HTTP/1.1 200 Ok
-Content-Type: application/json
-Content-Length: 171
-
-{
-  "title" : "Person",
-  "type" : "object",
-  "properties" : {
-    "givenName" : {
-      "type" : "string"
-    },
-    "familyName" : {
-      "type" : "string"
-    }
-  }
-}
-```
+You can `GET` a specific version of JSON Schema, 
+`GET` a redirect to the latest revision of the model, or `POST` a new revision.
 
 ### Get a specific version of the Data Model
 
-The URI for a specific version of the JSON Schema has the following form:
+The URI for a specific version of the JSON Schema has the form:
 
 ```
    {baseURI}/schema/{version}
 ```
 
-Thus, the following exchange shows how to get version 2 of the JSON Schema.
+The following exchange shows how to get version 2 of the JSON Schema.
 
 **Request**: *Get a specific version of the JSON Schema*
 ```javascript
 GET /schema/v2
 ```
+
 **Response**
 ```javascript
 HTTP/1.1 200 Ok
@@ -271,6 +245,60 @@ Content-Length: 171
     }
   }
 }
+```
+### Get the latest Data Model
+
+You can use the keyword `latest` instead of a particular version number to 
+get a redirect to the latest JSON Schema description of the data model, as
+shown below.
+
+**Request**: *Get the latest JSON Schema*
+```javascript
+GET /schema/latest
+```
+**Response**
+```javascript
+HTTP/1.1 301 Moved Permanently
+Location: /schema/v2
+```
+
+### Post a new revision of the JSON Schema
+
+Administrators can post a new revision of the JSON Schema.
+
+The service will increment the latest version number and supply the location
+of the newly posted JSON Schema in the response as shown in the following exchange.
+
+**Request**: *Post a new revision of the JSON Schema*
+```javascript
+POST /schema
+Content-Type: application/json
+Content-Length: 171
+
+{
+  "title" : "Person",
+  "type" : "object",
+  "properties" : {
+    "givenName" : {
+      "type" : "string"
+    },
+    "familyName" : {
+      "type" : "string"
+    },
+    "email" : {
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      }
+    }
+  }
+}
+```
+
+**Response**
+```
+HTTP/1.1 201  Created
+Location: /schema/v3
 ```
 
 
