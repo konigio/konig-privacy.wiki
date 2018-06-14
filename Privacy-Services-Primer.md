@@ -276,7 +276,7 @@ of the newly posted JSON Schema in the response as shown in the following exchan
 ```javascript
 POST /schema
 Content-Type: application/json
-Content-Length: 171
+Content-Length: 270
 
 {
   "title" : "Person",
