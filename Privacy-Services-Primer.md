@@ -68,7 +68,7 @@ The De-Identification Service supports the following use cases
    - Get the latest Data Model
    - Post a new revision of the JSON Schema
 - Manage Sensitive PII
-   - Get a pseudonym associated with Sensitive PII
+   - Get pseudonyms associated with a batch of Sensitive PII
    - Get a batch of Sensitive PII   
 
 TODO: Add other use cases
@@ -312,7 +312,7 @@ Location: /schema/v3
 The De-Identification Service provides methods to manage Sensitive Personally
 Identifiable Information.  This section provides details about those methods.
 
-### Get a pseudonym associated with Sensitive PII
+### Get pseudonyms associated with a batch of Sensitive PII
 
 Clients may post sensitive PII to the De-Identification Service and receive
 in return the pseudonyms associated with the given individuals, as shown in the
@@ -327,7 +327,7 @@ Content-Type: application/json
   "header" : {
     "datasource" : "https://schema.pearson.com/system/OneCRM"
   }
-  "body" : [{
+  "data" : [{
     "givenName" : "Alice",
     "familyName" : "Jones",
     "email" : ["alice@example.com"],
