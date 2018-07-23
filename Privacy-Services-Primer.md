@@ -69,7 +69,8 @@ The De-Identification Service supports the following use cases
    - Post a new revision of the JSON Schema
 - Manage Sensitive PII
    - Get pseudonyms associated with a batch of Sensitive PII
-   - Get a batch of Sensitive PII   
+   - Get a batch of Sensitive PII  
+   - Get annotated Sensitive PII
 
 TODO: Add other use cases
 
@@ -403,3 +404,85 @@ There are several important points about the response that are worth discussing.
 5. The server will look for an existing individual with a matching direct identifier
 6. The server will return an error code (400 Bad Request) if the request data is
    not valid according to the JSON Schema version specified in the request URL.
+
+### Get annotated Sensitive PII
+
+Each Sensitive PII value stored in the De-Identification Service is annotated with
+metadata that identifies the Data Source that provided the value and the
+date/time when the value was stored.
+
+The following exchange shows how one can request a JSON document that contains the
+annotated PII.
+
+**Request**: *Get Annotated Sensitive PII*
+```
+GET /privacy/v1/person/68T3KzTHgdskeCYEa9QqR59MmK1mjQ2L/.annotated
+```
+
+
+**Response**
+```javascript
+HTTP/1.1 200  OK
+Content-Type: application/json
+Content-Length:
+
+{
+  "graph" : [{
+    "property" : "givenName",
+    "value" : "Alice",
+    "dateModified" : "2018-07-23T11:34:06.681Z",
+    "dataSource" : "http://example.com/system/mdm"
+  }, {
+    "property" : "gender",
+    "value" : "female",
+    "dateModified" : "2018-05-13T18:07:36.019Z",
+    "dataSource" : "https://schema.pearson.com/OneCRM"
+  }, {
+    "property" : "familyName",
+    "value" : "Jones",
+    "dateModified" : "2018-07-23T11:34:06.681Z",
+    "dataSource" : "http://example.com/system/mdm"
+  }, {
+    "property" : "email",
+    "value" : "alice@example.com",
+    "dateModified" : "2018-07-23T11:34:06.681Z",
+    "dataSource" : "http://example.com/system/mdm"
+  }, {
+    "property" : "identity",
+    "value" : {
+      "identityProvider" : "https://schema.pearson.com/idam",
+      "identifier" : "gFTjHIk2FGwkRGW4WHMm"
+    },
+    "dateModified" : "2018-07-23T11:34:06.681Z",
+    "dataSource" : "http://example.com/system/mdm"
+  }, {
+    "property" : "identity",
+    "value" : {
+      "identityProvider" : "https://schema.pearson.com/OneCRM",
+      "identifier" : "46030288"
+    },
+    "dateModified" : "2018-05-13T18:07:36.019Z",
+    "dataSource" : "https://schema.pearson.com/OneCRM"
+  }]
+}
+```
+
+The example above indicates that the Person record for Alice Jones consists of
+information from two Data Sources:
+
+1. http://example.com/system/mdm
+2. https://schema.pearson.com/OneCRM
+
+The MDM data source contributed the `givenName`, `familyName`, `email`, properties plus
+the `identity` from the IDAM identity provider.  These fields were stored
+in the De-Identification service on July 23, 2018.
+
+The OneCRM data source contributed the `gender` property plus the `identity` from
+the OneCRM system.  These fields were stored in the De-Identification service on
+May 13, 2018.
+
+The endpoint for the annotated SPII has the following general form:
+
+```
+/privacy/{schemaVersion}/person/{pseudonym}/.annotated
+```
