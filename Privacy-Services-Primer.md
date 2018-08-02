@@ -92,18 +92,18 @@ CONTENT-TYPE: application/json
 {
   "id" : "http://example.com/system/mdm",
   "name" : [{
-    "@value" : "Master Data Management",
-    "@language" : "en"
+    "value" : "Master Data Management",
+    "language" : "en"
   },{
-    "@value" : "Gestion des données de référence",
-    "@language" : "fr"
+    "value" : "Gestion des données de référence",
+    "language" : "fr"
   }],
   "description" : [{
-    "@value" : "The Master Data Management system for Acme Corporation",
-    "@language" : "en"
+    "value" : "The Master Data Management system for Acme Corporation",
+    "language" : "en"
   },{
-    "@value" : "Le système de gestion des données de base pour Acme Corporation",
-    "@language" : "fr"
+    "value" : "Le système de gestion des données de base pour Acme Corporation",
+    "language" : "fr"
    }],
   "trustLevel" : 0.95
 }
@@ -146,18 +146,18 @@ Content-Length: 241
   "id" : "http://example.com/system/mdm",
   "uid" : "PA4MV1LdSeeVeRM",
   "name" : [{
-    "@value" : "Master Data Management",
-    "@language" : "en"
+    "value" : "Master Data Management",
+    "language" : "en"
   },{
-    "@value" : "Gestion des données de référence",
-    "@language" : "fr"
+    "value" : "Gestion des données de référence",
+    "language" : "fr"
   }],
   "description" : [{
-    "@value" : "The Master Data Management system for Acme Corporation",
-    "@language" : "en"
+    "value" : "The Master Data Management system for Acme Corporation",
+    "language" : "en"
   },{
-    "@value" : "Le système de gestion des données de base pour Acme Corporation",
-    "@language" : "fr"
+    "value" : "Le système de gestion des données de base pour Acme Corporation",
+    "language" : "fr"
    }],
   "trustLevel" : 0.95
 }
@@ -175,18 +175,18 @@ CONTENT-TYPE: application/json
 {
   "id" : "http://example.com/system/mdm",
   "name" : [{
-    "@value" : "Master Data Management",
-    "@language" : "en"
+    "value" : "Master Data Management",
+    "language" : "en"
   },{
-    "@value" : "Gestion des données de référence",
-    "@language" : "fr"
+    "value" : "Gestion des données de référence",
+    "language" : "fr"
   }],
   "description" : [{
-    "@value" : "The Master Data Management system for Acme Corporation",
-    "@language" : "en"
+    "value" : "The Master Data Management system for Acme Corporation",
+    "language" : "en"
   },{
-    "@value" : "Le système de gestion des données de base pour Acme Corporation",
-    "@language" : "fr"
+    "value" : "Le système de gestion des données de base pour Acme Corporation",
+    "language" : "fr"
    }],
   "trustLevel" : 0.80
 }
