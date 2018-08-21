@@ -71,6 +71,10 @@ The De-Identification Service supports the following use cases
    - Get pseudonyms associated with a batch of Sensitive PII
    - Get a batch of Sensitive PII  
    - Get annotated Sensitive PII
+- Manage Acounts
+  - Upload a batch of accounts
+  - Get the list of current accounts
+  - Delete a batch of accounts
 
 TODO: Add other use cases
 
@@ -486,3 +490,103 @@ The endpoint for the annotated SPII has the following general form:
 ```
 /privacy/{schemaVersion}/person/{pseudonym}/.annotated
 ```
+
+## Manage Access Control List 
+
+Access to the De-Identification service is authorized through an account with the following 
+attributes:
+
+- **username**. The username that identifies the account
+- **password**. The password used to authenticate the account
+- **permissions**.  A set of permissions that authorize access to specific types of entities.
+
+The following permissions are supported:
+
+- **Account**. Read-write access to Account records.  In other words, the given 
+    account is permitted to manage other accounts.
+- **Datasource**. Read-write access to Datasource records.
+- **Model**. Read-write access to Data Model records.
+- **PII**. Read-write access to Personally Identifiable Information (PII).
+- **PII-read**. Read-only access to Personally Identifiable Information (PII).
+
+
+### Upload a batch of accounts
+
+One can upload a new set of accounts to the server via an exchange like the one shown below.
+
+**Request**: *Upload a batch of Accounts*
+```
+POST /privacy/credentials
+Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
+
+sofaIntegration,Cwm9tKXb8YkVALhGLWyCz8GUmPYzx2,PII
+xapiHandler,ykWmYEHRd6FroOsKG3f5sRD2lzeWnL,PII
+tableau,GXG4JVD6nXfj9U13YrzM4mY6ZZZqFl,PII-read
+jsmith,2fPMfvlojtyCOzIccdMEOXfh3BORAH,Account|Datasource|Model
+```
+
+**Response**
+```
+HTTP/1.1 201  Created
+```
+The request entity body must contain a CSV file with three columns:
+
+1. **Username**
+2. **Password**.  The raw (unencrypted) password.
+3. **Permissions**.  A pipe-separated list of permission 
+
+The first time this API is used, there will not be any accounts in the system.
+In that case, the `Authorization` header is not required.
+
+However, after the initial use, the `Authorization` header is required.
+
+The response entity body is empty.
+
+### Get the list of current accounts
+
+The following exchange shows how one can obtain a list of the existing accounts and associated permissions.
+
+
+**Request**: *List current accounts*
+```
+GET /privacy/v1/credentials
+Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
+
+```
+
+**Response**
+```
+HTTP/1.1 200  Ok
+Content-Type: text/csv
+Content-Length: 205
+
+sofaIntegration,Cwm9tKXb8YkVALhGLWyCz8GUmPYzx2,PII
+xapiHandler,ykWmYEHRd6FroOsKG3f5sRD2lzeWnL,PII
+tableau,GXG4JVD6nXfj9U13YrzM4mY6ZZZqFl,PII-read
+jsmith,2fPMfvlojtyCOzIccdMEOXfh3BORAH,Account|Datasource|Model
+```
+
+The response returns a CSV file with the same format as the one used to upload a batch of accounts.
+
+
+### Delete a batch of accounts
+
+The following exchange shows how one can delete a batch of accounts from the system
+
+
+**Request**: *Delete a batch of accounts*
+```
+DELETE /privacy/v1/credentials
+Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
+
+sofaIntegration
+xapiHandler
+
+```
+
+**Response**
+```
+HTTP/1.1 200  Ok
+```
+
+The request contains a list of usernames for accounts to be deleted, one per line.
