@@ -560,13 +560,16 @@ HTTP/1.1 200  Ok
 Content-Type: text/csv
 Content-Length: 205
 
-sofaIntegration,Cwm9tKXb8YkVALhGLWyCz8GUmPYzx2,PII
-xapiHandler,ykWmYEHRd6FroOsKG3f5sRD2lzeWnL,PII
-tableau,GXG4JVD6nXfj9U13YrzM4mY6ZZZqFl,PII-read
-jsmith,2fPMfvlojtyCOzIccdMEOXfh3BORAH,Account|Datasource|Model
+sofaIntegration,PII
+xapiHandler,PII
+tableau,PII-read
+jsmith,Account|Datasource|Model
 ```
 
-The response returns a CSV file with the same format as the one used to upload a batch of accounts.
+The response returns a CSV file with two columns:
+
+1. **Username**
+2. **Permissions**.  A pipe-separated list of permission  
 
 
 ### Delete a batch of accounts
