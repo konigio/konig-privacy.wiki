@@ -491,7 +491,7 @@ The endpoint for the annotated SPII has the following general form:
 /privacy/{schemaVersion}/person/{pseudonym}/.annotated
 ```
 
-## Manage Access Control List 
+## Manage Accounts 
 
 Access to the De-Identification service is authorized through an account with the following 
 attributes:
