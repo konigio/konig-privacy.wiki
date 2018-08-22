@@ -67,6 +67,7 @@ The De-Identification Service supports the following use cases
    - Get a specific version of the Data Model
    - Get the latest Data Model
    - Post a new revision of the JSON Schema
+   - Delete a Data Model
 - Manage Sensitive PII
    - Get pseudonyms associated with a batch of Sensitive PII
    - Get a batch of Sensitive PII  
@@ -311,6 +312,22 @@ Content-Length: 270
 HTTP/1.1 201  Created
 Location: /schema/v3
 ```
+
+### Delete a data model
+
+The following exchange shows how one may delete a data model from the system.
+
+**Request**: *Post a new revision of the JSON Schema*
+```javascript
+DELETE /schema/v3
+```
+
+**Response**
+```
+HTTP/1.1 200  Ok
+```
+This operation should fail if any existing Person records are based on the given data model.
+In other words, you must delete all Person records based on the data model before you can delete the model.
 
 ## Manage Sensitive PII
 
