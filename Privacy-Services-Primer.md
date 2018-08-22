@@ -317,7 +317,7 @@ Location: /schema/v3
 
 The following exchange shows how one may delete a data model from the system.
 
-**Request**: *Post a new revision of the JSON Schema*
+**Request**: *Delete a data model*
 ```javascript
 DELETE /schema/v3
 ```
