@@ -354,7 +354,7 @@ Content-Type: application/json
     "familyName" : "Jones",
     "email" : ["alice@example.com"],
     "gender" : "female",
-    "identity" : [{
+    "identifiedBy" : [{
       "identityProvider" : "https://schema.pearson.com/idam",
       "identifier" : "gFTjHIk2FGwkRGW4WHMm"
     }, {
@@ -366,7 +366,7 @@ Content-Type: application/json
     "familyName" : "Smith",
     "email" : ["bob@example.com"],
     "gender" : "male",
-    "identity" : [{
+    "identifiedBy" : [{
       "identityProvider" : "https://schema.pearson.com/idam",
       "identifier" : "Zi79zZZDHWnL7NDQt1QG"
     }, {
@@ -387,7 +387,7 @@ Content-Type: application/json
     "id" : "https://api.pearson.com/privacy/person/latest/68T3KzTHgdskeCYEa9QqR59MmK1mjQ2L",
     "pseudonym" : "68T3KzTHgdskeCYEa9QqR59MmK1mjQ2L",
     "email" : ["alice@example.com"],
-    "identity" : [{
+    "identifiedBy" : [{
       "identityProvider" : "https://schema.pearson.com/idam",
       "identifier" : "gFTjHIk2FGwkRGW4WHMm"
     }, {
@@ -402,7 +402,7 @@ Content-Type: application/json
     "id" : "https://api.pearson.com/privacy/person/latest/9Z8YXNIOnPx8NhXiM2nVIO6MD2rnBlPi",
     "pseudonym" : "9Z8YXNIOnPx8NhXiM2nVIO6MD2rnBlPi",
     "email" : ["bob@example.com"],
-    "identity" : [{
+    "identifiedBy" : [{
       "identityProvider" : "https://schema.pearson.com/idam",
       "identifier" : "Zi79zZZDHWnL7NDQt1QG"
     }, {
@@ -425,6 +425,74 @@ There are several important points about the response that are worth discussing.
 5. The server will look for an existing individual with a matching direct identifier
 6. The server will return an error code (400 Bad Request) if the request data is
    not valid according to the JSON Schema version specified in the request URL.
+
+### Get a batch of Sensitive PII  
+
+Clients may get a batch of sensitive PII by posting an array of pseudonyms as shown in the exchange below.
+
+
+**Request**: *Get a batch of Sensitive PII*
+```javascript
+POST /privacy/v1/person/batch
+Content-Type: application/json
+
+{
+  "pseudonyms" : [
+  	"68T3KzTHgdskeCYEa9QqR59MmK1mjQ2L",
+  	"9Z8YXNIOnPx8NhXiM2nVIO6MD2rnBlPi"
+  ]
+}  
+```
+
+
+**Response**
+```javascript
+HTTP/1.1 200  Ok
+Content-Type: application/json
+
+{
+  "pii" : [{
+    "pseudonym" : "68T3KzTHgdskeCYEa9QqR59MmK1mjQ2L",
+    "givenName" : "Alice",
+    "familyName" : "Jones",
+    "email" : ["alice@example.com"],
+    "gender" : "female",
+    "identifiedBy" : [{
+      "identityProvider" : "https://schema.pearson.com/idam",
+      "identifier" : "gFTjHIk2FGwkRGW4WHMm"
+    }, {
+      "identityProvider" : "https://schema.pearson.com/OneCRM",
+      "identifier": "46030288"
+    }]
+  }, {
+    "givenName" : "Bob",
+    "familyName" : "Smith",
+    "email" : ["bob@example.com"],
+    "gender" : "male",
+    "identifiedBy" : [{
+      "identityProvider" : "https://schema.pearson.com/idam",
+      "identifier" : "Zi79zZZDHWnL7NDQt1QG"
+    }, {
+      "identityProvider" : "https://schema.pearson.com/OneCRM",
+      "identifier" : "49352073"
+    }]
+  }, {
+    "pseudonym" : "9Z8YXNIOnPx8NhXiM2nVIO6MD2rnBlPi",
+    "givenName" : "Bob",
+    "familyName" : "Smith",
+    "email" : ["bob@example.com"],
+    "gender" : "male",
+    "identifiedBy" : [{
+      "identityProvider" : "https://schema.pearson.com/idam",
+      "identifier" : "Zi79zZZDHWnL7NDQt1QG"
+    }, {
+      "identityProvider" : "https://schema.pearson.com/OneCRM",
+      "identifier" : "49352073"
+    }]
+  }]
+}
+
+```  
 
 ### Get annotated Sensitive PII
 
@@ -469,7 +537,7 @@ Content-Length:
     "dateModified" : "2018-07-23T11:34:06.681Z",
     "dataSource" : "http://example.com/system/mdm"
   }, {
-    "property" : "identity",
+    "property" : "identifiedBy",
     "value" : {
       "identityProvider" : "https://schema.pearson.com/idam",
       "identifier" : "gFTjHIk2FGwkRGW4WHMm"
@@ -477,7 +545,7 @@ Content-Length:
     "dateModified" : "2018-07-23T11:34:06.681Z",
     "dataSource" : "http://example.com/system/mdm"
   }, {
-    "property" : "identity",
+    "property" : "identifiedBy",
     "value" : {
       "identityProvider" : "https://schema.pearson.com/OneCRM",
       "identifier" : "46030288"
