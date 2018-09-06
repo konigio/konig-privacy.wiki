@@ -66,7 +66,8 @@ The De-Identification Service supports the following use cases
 - Manage Data Models
    - Get a specific version of the Data Model
    - Get the latest Data Model
-   - Post a new revision of the JSON Schema
+   - Add properties to an existing Data Model
+   - Post a new version of the JSON Schema
    - Delete a Data Model
 - Manage Sensitive PII
    - Get pseudonyms associated with a batch of Sensitive PII
@@ -77,7 +78,6 @@ The De-Identification Service supports the following use cases
   - Get the list of current accounts
   - Delete a batch of accounts
 
-TODO: Add other use cases
 
 We discuss these use cases below.
 ## Manage Datasources
@@ -274,7 +274,9 @@ HTTP/1.1 301 Moved Permanently
 Location: /schema/v2
 ```
 
-### Post a new revision of the Data Model
+
+
+### Post a new version of the Data Model
 
 Administrators can post a new revision of the JSON Schema.
 
@@ -311,6 +313,47 @@ Content-Length: 270
 ```
 HTTP/1.1 201  Created
 Location: /schema/v3
+```
+
+### Add properties to an existing Data Model
+One may add new properties to an existing data model without incrementing the version number
+since the addition of new properties is a backward-compatible change.
+
+To update a given version of the data model, you simply PUT a new JSON Schema document that
+includes the new properties as shown in the following exchange which adds the "gender" property.
+
+**Request**: *Post a new revision of the JSON Schema*
+```javascript
+PUT /schema/v3
+Content-Type: application/json
+Content-Length: 270
+
+{
+  "title" : "Person",
+  "type" : "object",
+  "properties" : {
+    "givenName" : {
+      "type" : "string"
+    },
+    "familyName" : {
+      "type" : "string"
+    },
+    "gender" : {
+    	"type" : "string"
+    },
+    "email" : {
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      }
+    }
+  }
+}
+```
+
+**Response**
+```
+HTTP/1.1 200  Ok
 ```
 
 ### Delete a data model
