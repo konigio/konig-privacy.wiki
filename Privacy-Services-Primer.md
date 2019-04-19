@@ -464,7 +464,7 @@ There are several important points about the response that are worth discussing.
 3. The `id` property gives the immutable URL that identifies the individual within the
    De-Identification service.  Clients that request information from this address will be
    redirected to a representation of the person using the latest schema.
-4. Person records in the response strip out all PII except for direct identifiers (`email` and `identity`)
+4. Person records in the response strip out all PII except for direct identifiers, i.e. `email` and (`identityProvider`, `identifier`) pairs.
 5. The server will look for an existing individual with a matching direct identifier
 6. The server will return an error code (400 Bad Request) if the request data is
    not valid according to the JSON Schema version specified in the request URL.
