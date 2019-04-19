@@ -56,7 +56,7 @@ key concepts and capabilities.
 
 # Using the De-Identification Service
 
-The De-Identification Service supports the following use cases
+The De-Identification Service supports the following interactions
 
 - Manage Datasources
    - Register a new Datasource
@@ -73,13 +73,21 @@ The De-Identification Service supports the following use cases
    - Get pseudonyms associated with a batch of Sensitive PII
    - Get a batch of Sensitive PII  
    - Get annotated Sensitive PII
-- Manage Acounts
+- Manage Accounts
   - Upload a batch of accounts
   - Get the list of current accounts
   - Delete a batch of accounts
 
 
-We discuss these use cases below.
+We discuss these atomic interactions in detail below.  But first we illustrate some typical usage patterns including:
+- Server Set-up
+- PII Lifecycle
+
+## Usage Patterns
+
+### Server Set-up
+### PII Lifecycle
+
 ## Manage Datasources
 ### Register a new Datasource
 Before you can store sensitive PII in the De-identification service, one must
